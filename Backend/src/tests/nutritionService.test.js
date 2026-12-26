@@ -12,3 +12,8 @@ const testProfile = {
   fitness_goal: "maintenance",
   activity_level: "moderate",
 };
+console.log("BMR:", calculateBMR(testProfile));
+
+console.log("Daily Calories:", calculateDailyCalories(testProfile));
+
+console.log("Meal Calories:", calculateMealCalories(testProfile));
