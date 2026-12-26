@@ -33,6 +33,7 @@ module.exports = {
   filterByBudget,
   calculateCalorieScore,
   recommendMenuItems,
+  generateCombinations,
 };
 function generateCombinations(menuItems, budget, targetCalories) {
   const combinations = [];
