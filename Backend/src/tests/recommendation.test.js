@@ -7,3 +7,9 @@ const profile = {
   fitness_goal: "maintenance",
   activity_level: "moderate",
 };
+const menuItems = [
+  { name: "Chicken Salad", price: 500, calories: 580 },
+  { name: "Chicken Burger", price: 700, calories: 720 },
+  { name: "Fried Chicken", price: 900, calories: 900 },
+  { name: "Beef Steak", price: 1500, calories: 650 },
+];
