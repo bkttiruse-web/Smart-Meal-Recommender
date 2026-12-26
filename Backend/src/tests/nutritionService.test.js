@@ -1,3 +1,6 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
 const {
   calculateBMR,
   calculateDailyCalories,
@@ -12,8 +15,15 @@ const testProfile = {
   fitness_goal: "maintenance",
   activity_level: "moderate",
 };
-console.log("BMR:", calculateBMR(testProfile));
 
-console.log("Daily Calories:", calculateDailyCalories(testProfile));
+test("should calculate BMR correctly", () => {
+  assert.equal(calculateBMR(testProfile), 1688.75);
+});
 
-console.log("Meal Calories:", calculateMealCalories(testProfile));
+test("should calculate daily calories correctly", () => {
+  assert.equal(calculateDailyCalories(testProfile), 2618);
+});
+
+test("should calculate meal calories correctly", () => {
+  assert.equal(calculateMealCalories(testProfile), 785);
+});

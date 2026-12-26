@@ -107,3 +107,11 @@ function getAllRecommendations(menuItems, profile, budget) {
     (a, b) => b.suitability_score - a.suitability_score,
   );
 }
+// Export recommendation functions
+module.exports = {
+  filterByBudget,
+  calculateCalorieScore,
+  recommendMenuItems,
+  generateCombinations,
+  getAllRecommendations,
+};
