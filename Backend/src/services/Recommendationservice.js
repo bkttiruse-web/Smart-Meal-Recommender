@@ -44,7 +44,7 @@ function generateCombinations(menuItems, budget, targetCalories) {
 
       const totalPrice = firstItem.price + secondItem.price;
       const totalCalories = firstItem.calories + secondItem.calories;
-       if (totalPrice > budget) {
+      if (totalPrice > budget) {
         continue;
       }
 
@@ -52,10 +52,9 @@ function generateCombinations(menuItems, budget, targetCalories) {
         items: [firstItem, secondItem],
         total_price: totalPrice,
         total_calories: totalCalories,
-        suitability_score: calculateCalorieScore(
-          totalCalories,
-          targetCalories
-        ),
+        suitability_score: calculateCalorieScore(totalCalories, targetCalories),
       });
     }
   }
+  return combinations.sort((a, b) => b.suitability_score - a.suitability_score);
+}
