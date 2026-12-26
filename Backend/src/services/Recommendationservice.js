@@ -68,7 +68,16 @@ function generateCombinations(menuItems, budget, targetCalories) {
 }
 
 // Combine individual dishes and combinations into one ranked list
+
 function getAllRecommendations(menuItems, profile, budget) {
+  if (!Array.isArray(menuItems)) {
+    throw new Error("Menu items must be an array");
+  }
+
+  if (!Number.isFinite(budget) || budget <= 0) {
+    throw new Error("Budget must be a positive number");
+  }
+
   const targetCalories = calculateMealCalories(profile);
 
   const individualRecommendations = recommendMenuItems(
@@ -98,12 +107,3 @@ function getAllRecommendations(menuItems, profile, budget) {
     (a, b) => b.suitability_score - a.suitability_score,
   );
 }
-
-// Export recommendation functions
-module.exports = {
-  filterByBudget,
-  calculateCalorieScore,
-  recommendMenuItems,
-  generateCombinations,
-  getAllRecommendations,
-};
