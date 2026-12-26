@@ -35,3 +35,7 @@ if (error) {
       message: "Supabase connected successfully!",
       restaurants: data,
     });
+    } catch (error) {
+    console.error("Supabase connection error:", error.message);
+
+    res.status(500).json({
