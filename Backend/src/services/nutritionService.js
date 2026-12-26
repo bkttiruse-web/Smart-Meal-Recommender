@@ -12,3 +12,11 @@ function calculateBMR({ weight_kg, height_cm, age, sex }) {
   if (sex === "female") {
     return 10 * weight_kg + 6.25 * height_cm - 5 * age - 161;
   }
+   throw new Error("Invalid sex value");
+}
+
+function calculateDailyCalories(profile) {
+  const bmr = calculateBMR(profile);
+
+  // Provisional sedentary activity assumption
+  const estimatedMaintenanceCalories = bmr * 1.2;
