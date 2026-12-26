@@ -15,3 +15,7 @@ app.get("/", (req, res) => {
     message: "Smart Meal Recommender API is running!",
   });
 });
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
