@@ -9,3 +9,7 @@ function calculateCalorieScore(itemCalories, targetCalories) {
 
   return Math.max(0, 100 - percentageDifference * 100);
 }
+function recommendMenuItems(menuItems, profile, budget) {
+  if (!Array.isArray(menuItems)) {
+    throw new Error("Menu items must be an array");
+  }
