@@ -7,3 +7,5 @@ const menuItems = [
 ];
 const budget = 1000;
 const targetCalories = 785;
+
+const results = generateCombinations(menuItems, budget, targetCalories);
