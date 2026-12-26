@@ -1,4 +1,5 @@
-const { recommendMenuItems } = require("../services/recommendationService");
+const { getAllRecommendations } = require("../services/recommendationService");
+
 const profile = {
   age: 22,
   sex: "male",
@@ -7,19 +8,24 @@ const profile = {
   fitness_goal: "maintenance",
   activity_level: "moderate",
 };
+
 const menuItems = [
-  { name: "Chicken Salad", price: 500, calories: 580 },
-  { name: "Chicken Burger", price: 700, calories: 720 },
-  { name: "Fried Chicken", price: 900, calories: 900 },
-  { name: "Beef Steak", price: 1500, calories: 650 },
+  { name: "Chicken Salad", price: 500, calories: 580, category: "side" },
+  { name: "Chicken Burger", price: 700, calories: 720, category: "main" },
+  { name: "Fried Chicken", price: 900, calories: 900, category: "main" },
+  { name: "Beef Steak", price: 1500, calories: 650, category: "main" },
+  { name: "French Fries", price: 300, calories: 350, category: "side" },
 ];
-const results = recommendMenuItems(menuItems, profile, 1000);
 
-console.log("Recommendations:");
+const results = getAllRecommendations(menuItems, profile, 1000);
 
-results.forEach((item, index) => {
-  console.log(`${index + 1}. ${item.name}`);
-  console.log(`   Price: ${item.price} ETB`);
-  console.log(`   Calories: ${item.calories} kcal`);
-  console.log(`   Score: ${item.suitability_score.toFixed(2)}`);
+console.log("All Recommendations:");
+
+results.forEach((result, index) => {
+  console.log(`${index + 1}. ${result.type.toUpperCase()}`);
+  console.log(`   ${result.items.map((item) => item.name).join(" + ")}`);
+  console.log(`   Price: ${result.total_price} ETB`);
+  console.log(`   Calories: ${result.total_calories} kcal`);
+  console.log(`   Score: ${result.suitability_score.toFixed(2)}`);
+  console.log("--------------------------------");
 });
