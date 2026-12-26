@@ -44,3 +44,18 @@ function generateCombinations(menuItems, budget, targetCalories) {
 
       const totalPrice = firstItem.price + secondItem.price;
       const totalCalories = firstItem.calories + secondItem.calories;
+       if (totalPrice > budget) {
+        continue;
+      }
+
+      combinations.push({
+        items: [firstItem, secondItem],
+        total_price: totalPrice,
+        total_calories: totalCalories,
+        suitability_score: calculateCalorieScore(
+          totalCalories,
+          targetCalories
+        ),
+      });
+    }
+  }
