@@ -3,3 +3,9 @@ const { calculateMealCalories } = require("./nutritionService");
 function filterByBudget(menuItems, budget) {
   return menuItems.filter((item) => item.price <= budget);
 }
+function calculateCalorieScore(itemCalories, targetCalories) {
+  const difference = Math.abs(itemCalories - targetCalories);
+  const percentageDifference = difference / targetCalories;
+
+  return Math.max(0, 100 - percentageDifference * 100);
+}
