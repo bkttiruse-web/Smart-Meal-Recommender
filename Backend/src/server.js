@@ -26,7 +26,7 @@ app.get("/api/test-supabase", async (req, res) => {
     const { data, error } = await supabase
       .from("restaurants")
       .select("id, name");
-if (error) {
+    if (error) {
       throw error;
     }
 
@@ -35,7 +35,11 @@ if (error) {
       message: "Supabase connected successfully!",
       restaurants: data,
     });
-    } catch (error) {
+  } catch (error) {
     console.error("Supabase connection error:", error.message);
 
-    res.status(500).json({
+    res
+      .status(500)
+      .json({ success: false, message: "Failed to connect to Supabase" });
+  }
+});
