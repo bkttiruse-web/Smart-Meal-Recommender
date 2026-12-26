@@ -11,8 +11,11 @@ const ACTIVITY_MULTIPLIERS = {
   very_active: 1.725,
 };
 
+const MEAL_CALORIE_ALLOCATION = 0.3;
+
+// Validate profile measurements and calculate Basal Metabolic Rate
 function calculateBMR(profile) {
-  if (!profile || typeof profile !== "object") {
+  if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
     throw new Error("A valid profile is required");
   }
 
@@ -39,6 +42,8 @@ function calculateBMR(profile) {
 
   return 10 * weight_kg + 6.25 * height_cm - 5 * age - 161;
 }
+
+// Estimate daily calorie requirements based on activity and fitness goal
 function calculateDailyCalories(profile) {
   const bmr = calculateBMR(profile);
 
@@ -48,21 +53,27 @@ function calculateDailyCalories(profile) {
     throw new Error("Invalid activity level");
   }
 
-  const estimatedMaintenanceCalories = bmr * activityMultiplier;
-
   const adjustment = GOAL_ADJUSTMENTS[profile.fitness_goal];
 
   if (adjustment === undefined) {
     throw new Error("Invalid fitness goal");
   }
 
-  return Math.round(estimatedMaintenanceCalories + adjustment);
+  const estimatedMaintenanceCalories = bmr * activityMultiplier;
+  const dailyCalories = Math.round(estimatedMaintenanceCalories + adjustment);
+
+  if (dailyCalories <= 0) {
+    throw new Error("Calculated daily calories must be positive");
+  }
+
+  return dailyCalories;
 }
 
+// Estimate calorie target for one dining occasion
 function calculateMealCalories(profile) {
   const dailyCalories = calculateDailyCalories(profile);
 
-  return Math.round(dailyCalories * 0.3);
+  return Math.round(dailyCalories * MEAL_CALORIE_ALLOCATION);
 }
 
 module.exports = {
