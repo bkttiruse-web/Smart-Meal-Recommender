@@ -28,3 +28,15 @@ function calculateDailyCalories(profile) {
 
   return Math.round(estimatedMaintenanceCalories + adjustment);
 }
+function calculateMealCalories(profile) {
+  const dailyCalories = calculateDailyCalories(profile);
+
+  // Provisional allocation for one dining occasion
+  return Math.round(dailyCalories * 0.3);
+}
+
+module.exports = {
+  calculateBMR,
+  calculateDailyCalories,
+  calculateMealCalories,
+};
