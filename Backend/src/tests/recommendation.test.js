@@ -13,3 +13,13 @@ const menuItems = [
   { name: "Fried Chicken", price: 900, calories: 900 },
   { name: "Beef Steak", price: 1500, calories: 650 },
 ];
+const results = recommendMenuItems(menuItems, profile, 1000);
+
+console.log("Recommendations:");
+
+results.forEach((item, index) => {
+  console.log(`${index + 1}. ${item.name}`);
+  console.log(`   Price: ${item.price} ETB`);
+  console.log(`   Calories: ${item.calories} kcal`);
+  console.log(`   Score: ${item.suitability_score.toFixed(2)}`);
+});
