@@ -11,18 +11,34 @@ const ACTIVITY_MULTIPLIERS = {
   very_active: 1.725,
 };
 
-function calculateBMR({ weight_kg, height_cm, age, sex }) {
+function calculateBMR(profile) {
+  if (!profile || typeof profile !== "object") {
+    throw new Error("A valid profile is required");
+  }
+
+  const { weight_kg, height_cm, age, sex } = profile;
+
+  if (
+    !Number.isFinite(weight_kg) ||
+    !Number.isFinite(height_cm) ||
+    !Number.isFinite(age) ||
+    weight_kg <= 0 ||
+    height_cm <= 0 ||
+    age <= 0
+  ) {
+    throw new Error("Age, height, and weight must be positive numbers");
+  }
+
+  if (!["male", "female"].includes(sex)) {
+    throw new Error("Invalid sex value");
+  }
+
   if (sex === "male") {
     return 10 * weight_kg + 6.25 * height_cm - 5 * age + 5;
   }
 
-  if (sex === "female") {
-    return 10 * weight_kg + 6.25 * height_cm - 5 * age - 161;
-  }
-
-  throw new Error("Invalid sex value");
+  return 10 * weight_kg + 6.25 * height_cm - 5 * age - 161;
 }
-
 function calculateDailyCalories(profile) {
   const bmr = calculateBMR(profile);
 
