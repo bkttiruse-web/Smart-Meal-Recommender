@@ -16,3 +16,6 @@ function recommendMenuItems(menuItems, profile, budget) {
    if (!Number.isFinite(budget) || budget <= 0) {
     throw new Error("Budget must be a positive number");
   }
+    const targetCalories = calculateMealCalories(profile);
+
+  const affordableItems = filterByBudget(menuItems, budget);
