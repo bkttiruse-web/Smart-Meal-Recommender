@@ -13,3 +13,6 @@ function recommendMenuItems(menuItems, profile, budget) {
   if (!Array.isArray(menuItems)) {
     throw new Error("Menu items must be an array");
   }
+   if (!Number.isFinite(budget) || budget <= 0) {
+    throw new Error("Budget must be a positive number");
+  }
