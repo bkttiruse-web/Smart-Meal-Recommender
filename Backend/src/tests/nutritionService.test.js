@@ -1,3 +1,9 @@
+const {
+  calculateBMR,
+  calculateDailyCalories,
+  calculateMealCalories,
+} = require("../services/nutritionService");
+
 const testProfile = {
   age: 22,
   sex: "male",
