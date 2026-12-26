@@ -34,3 +34,13 @@ module.exports = {
   calculateCalorieScore,
   recommendMenuItems,
 };
+function generateCombinations(menuItems, budget, targetCalories) {
+  const combinations = [];
+
+  for (let i = 0; i < menuItems.length; i++) {
+    for (let j = i + 1; j < menuItems.length; j++) {
+      const firstItem = menuItems[i];
+      const secondItem = menuItems[j];
+
+      const totalPrice = firstItem.price + secondItem.price;
+      const totalCalories = firstItem.calories + secondItem.calories;
