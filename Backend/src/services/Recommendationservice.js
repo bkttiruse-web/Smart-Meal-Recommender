@@ -38,24 +38,27 @@ module.exports = {
 function generateCombinations(menuItems, budget, targetCalories) {
   const combinations = [];
 
-  for (let i = 0; i < menuItems.length; i++) {
-    for (let j = i + 1; j < menuItems.length; j++) {
-      const firstItem = menuItems[i];
-      const secondItem = menuItems[j];
+  const mainItems = menuItems.filter((item) => item.category === "main");
 
-      const totalPrice = firstItem.price + secondItem.price;
-      const totalCalories = firstItem.calories + secondItem.calories;
+  const sideItems = menuItems.filter((item) => item.category === "side");
+
+  for (const main of mainItems) {
+    for (const side of sideItems) {
+      const totalPrice = main.price + side.price;
+      const totalCalories = main.calories + side.calories;
+
       if (totalPrice > budget) {
         continue;
       }
 
       combinations.push({
-        items: [firstItem, secondItem],
+        items: [main, side],
         total_price: totalPrice,
         total_calories: totalCalories,
         suitability_score: calculateCalorieScore(totalCalories, targetCalories),
       });
     }
   }
+
   return combinations.sort((a, b) => b.suitability_score - a.suitability_score);
 }
