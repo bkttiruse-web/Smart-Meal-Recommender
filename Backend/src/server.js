@@ -3,6 +3,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const supabase = require("./config/supabase");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -10,6 +11,10 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
 // Health check endpoint
 app.get("/", (req, res) => {
   res.status(200).json({
@@ -17,15 +22,14 @@ app.get("/", (req, res) => {
     message: "Smart Meal Recommender API is running!",
   });
 });
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+
+// Supabase connection test
 app.get("/api/test-supabase", async (req, res) => {
   try {
     const { data, error } = await supabase
       .from("restaurants")
       .select("id, name");
+
     if (error) {
       throw error;
     }
@@ -38,8 +42,14 @@ app.get("/api/test-supabase", async (req, res) => {
   } catch (error) {
     console.error("Supabase connection error:", error.message);
 
-    res
-      .status(500)
-      .json({ success: false, message: "Failed to connect to Supabase" });
+    res.status(500).json({
+      success: false,
+      message: "Failed to connect to Supabase",
+    });
   }
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
