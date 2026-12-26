@@ -12,7 +12,7 @@ function calculateBMR({ weight_kg, height_cm, age, sex }) {
   if (sex === "female") {
     return 10 * weight_kg + 6.25 * height_cm - 5 * age - 161;
   }
-   throw new Error("Invalid sex value");
+  throw new Error("Invalid sex value");
 }
 
 function calculateDailyCalories(profile) {
@@ -20,3 +20,11 @@ function calculateDailyCalories(profile) {
 
   // Provisional sedentary activity assumption
   const estimatedMaintenanceCalories = bmr * 1.2;
+  const adjustment = GOAL_ADJUSTMENTS[profile.fitness_goal];
+
+  if (adjustment === undefined) {
+    throw new Error("Invalid fitness goal");
+  }
+
+  return Math.round(estimatedMaintenanceCalories + adjustment);
+}
