@@ -21,3 +21,8 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+app.get("/api/test-supabase", async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from("restaurants")
+      .select("id, name");
