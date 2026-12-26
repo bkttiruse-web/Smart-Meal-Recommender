@@ -19,3 +19,11 @@ function recommendMenuItems(menuItems, profile, budget) {
     const targetCalories = calculateMealCalories(profile);
 
   const affordableItems = filterByBudget(menuItems, budget);
+const recommendations = affordableItems.map((item) => ({
+    ...item,
+    calorie_difference: Math.abs(item.calories - targetCalories),
+    suitability_score: calculateCalorieScore(
+      item.calories,
+      targetCalories
+    ),
+  }));
