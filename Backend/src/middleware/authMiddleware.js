@@ -18,4 +18,11 @@ async function authenticateUser(req, res, next) {
         success: false,
         message: "Invalid or expired authentication token",
       });
-    }
+    } req.user = data.user;
+
+    next();
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Authentication failed",
+    });
