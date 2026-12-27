@@ -8,3 +8,10 @@ async function getProfile(req, res) {
       .select("*")
       .eq("id", req.user.id)
       .single();
+       if (error) {
+      if (error.code === "PGRST116") {
+        return res.status(404).json({
+          success: false,
+          message: "Profile not found",
+        });
+      }
