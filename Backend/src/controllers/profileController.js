@@ -31,3 +31,7 @@ async function getProfile(req, res) {
     });
   }
 }
+
+module.exports = {
+  getProfile,
+};
