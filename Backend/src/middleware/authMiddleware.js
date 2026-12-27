@@ -1,15 +1,15 @@
 const supabaseAuth = require("../config/supabaseAuth");
 
 async function authenticateUser(req, res, next) {
-    try {
+  try {
     const authHeader = req.headers.authorization;
- if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
         success: false,
         message: "Authentication token is required",
       });
     }
-     const token = authHeader.split(" ")[1];
+    const token = authHeader.split(" ")[1];
 
     const { data, error } = await supabaseAuth.auth.getUser(token);
 
@@ -18,7 +18,8 @@ async function authenticateUser(req, res, next) {
         success: false,
         message: "Invalid or expired authentication token",
       });
-    } req.user = data.user;
+    }
+    req.user = data.user;
 
     next();
   } catch (error) {
@@ -26,3 +27,7 @@ async function authenticateUser(req, res, next) {
       success: false,
       message: "Authentication failed",
     });
+  }
+}
+
+module.exports = authenticateUser;
