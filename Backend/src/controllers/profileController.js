@@ -2,13 +2,13 @@ const supabase = require("../config/supabase");
 
 // Get the authenticated user's profile
 async function getProfile(req, res) {
-     try {
+  try {
     const { data, error } = await supabase
       .from("profiles")
       .select("*")
       .eq("id", req.user.id)
       .single();
-       if (error) {
+    if (error) {
       if (error.code === "PGRST116") {
         return res.status(404).json({
           success: false,
@@ -22,3 +22,12 @@ async function getProfile(req, res) {
       success: true,
       profile: data,
     });
+  } catch (error) {
+    console.error("Profile retrieval error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve profile",
+    });
+  }
+}
