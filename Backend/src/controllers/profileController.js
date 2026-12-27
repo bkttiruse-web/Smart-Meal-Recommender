@@ -15,3 +15,10 @@ async function getProfile(req, res) {
           message: "Profile not found",
         });
       }
+      throw error;
+    }
+
+    res.status(200).json({
+      success: true,
+      profile: data,
+    });
