@@ -9,3 +9,13 @@ async function authenticateUser(req, res, next) {
         message: "Authentication token is required",
       });
     }
+     const token = authHeader.split(" ")[1];
+
+    const { data, error } = await supabaseAuth.auth.getUser(token);
+
+    if (error || !data.user) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or expired authentication token",
+      });
+    }
