@@ -59,6 +59,9 @@ async function createProfile(req, res) {
       success: true,
       message: "Profile created successfully",
       profile: data,
+       });
+  } catch (error) {
+    console.error("Profile creation error:", error.message);
 
 module.exports = {
   getProfile,
