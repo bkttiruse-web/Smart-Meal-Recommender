@@ -51,7 +51,8 @@ async function createProfile(req, res) {
         weight_kg,
         fitness_goal,
         activity_level,
-      })
+      }) .select()
+      .single();
 
 module.exports = {
   getProfile,
