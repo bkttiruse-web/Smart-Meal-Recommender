@@ -4,6 +4,7 @@ require("dotenv").config();
 
 const supabase = require("./config/supabase");
 const authRoutes = require("./routes/authRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
