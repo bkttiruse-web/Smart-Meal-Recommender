@@ -53,6 +53,12 @@ async function createProfile(req, res) {
         activity_level,
       }) .select()
       .single();
+       if (error) throw error;
+
+    res.status(201).json({
+      success: true,
+      message: "Profile created successfully",
+      profile: data,
 
 module.exports = {
   getProfile,
