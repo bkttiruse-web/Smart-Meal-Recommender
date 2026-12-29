@@ -45,6 +45,13 @@ async function createProfile(req, res) {
       .from("profiles")
       .insert({
         id: req.user.id,
+         age,
+        sex,
+        height_cm,
+        weight_kg,
+        fitness_goal,
+        activity_level,
+      })
 
 module.exports = {
   getProfile,
