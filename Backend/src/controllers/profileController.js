@@ -41,6 +41,10 @@ async function createProfile(req, res) {
       fitness_goal,
       activity_level,
     } = req.body;
+     const { data, error } = await supabase
+      .from("profiles")
+      .insert({
+        id: req.user.id,
 
 module.exports = {
   getProfile,
