@@ -13,11 +13,7 @@ async function authenticateUser(req, res, next) {
 
     const token = authHeader.split(" ")[1];
 
-    console.log("Checking token with Supabase...");
-
     const { data, error } = await supabaseAuth.auth.getUser(token);
-
-    console.log("Supabase token check completed");
 
     if (error || !data.user) {
       return res.status(401).json({
