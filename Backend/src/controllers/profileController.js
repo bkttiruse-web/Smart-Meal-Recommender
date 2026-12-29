@@ -67,4 +67,5 @@ async function createProfile(req, res) {
 
 module.exports = {
   getProfile,
+  createProfile,
 };
