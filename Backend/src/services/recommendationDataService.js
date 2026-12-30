@@ -8,3 +8,7 @@ async function getUserProfile(userId) {
     .eq("id", userId)
     .single();
 
+  if (error) throw error;
+
+  return data;
+}
