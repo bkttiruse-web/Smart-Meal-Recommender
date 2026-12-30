@@ -3,13 +3,12 @@ const router = express.Router();
 const authenticateUser = require("../middleware/authMiddleware");
 const {
   getProfile,
-  createProfile,
+  updateProfile,
 } = require("../controllers/profileController");
 
 // Get the authenticated user's profile
 router.get("/", authenticateUser, getProfile);
 
 // Create the authenticated user's profile
-router.post("/", authenticateUser, createProfile);
-
+router.put("/", authenticateUser, updateProfile);
 module.exports = router;
