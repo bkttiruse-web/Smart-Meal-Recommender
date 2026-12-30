@@ -33,34 +33,37 @@ async function getProfile(req, res) {
 }
 async function updateProfile(req, res) {
   try {
-    const {
-      age,
-      sex,
-      height_cm,
-      weight_kg,
-      fitness_goal,
-      activity_level,
-    } = req.body;
-     const { data, error } = await supabase
+    const { age, sex, height_cm, weight_kg, fitness_goal, activity_level } =
+      req.body;
+    const { data, error } = await supabase
       .from("profiles")
       .update({
         age,
-        sex,height_cm,
+        sex,
+        height_cm,
         weight_kg,
         fitness_goal,
         activity_level,
         updated_at: new Date().toISOString(),
-      }).eq("id", req.user.id)
+      })
+      .eq("id", req.user.id)
       .select()
       .single();
 
-    if (error) throw error;res.status(200).json({
+    if (error) throw error;
+    res.status(200).json({
       success: true,
       message: "Profile updated successfully",
       profile: data,
     });
-    } catch (error) {
+  } catch (error) {
     console.error("Profile update error:", error.message);
+    res.status(500).json({
+      success: false,
+      message: "Failed to update profile",
+    });
+  }
+}
 module.exports = {
   getProfile,
   createProfile,
