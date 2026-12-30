@@ -8,7 +8,7 @@ const { getAllRecommendations } = require("../services/recommendationService");
 async function getRecommendations(req, res) {
   try {
     const { restaurantId, budget } = req.body;
-  // Validate request
+    // Validate request
     const parsedBudget = Number(budget);
 
     if (!restaurantId || !Number.isFinite(parsedBudget) || parsedBudget <= 0) {
@@ -24,5 +24,28 @@ async function getRecommendations(req, res) {
     const recommendations = getAllRecommendations(
       menuItems,
       profile,
-      parsedBudget
+      parsedBudget,
     );
+    res.status(200).json({
+      success: true,
+      restaurant_id: restaurantId,
+      budget: parsedBudget,
+      target_calories: Math.round(
+        require("../services/nutritionService").calculateMealCalories(profile),
+      ),
+      count: recommendations.length,
+      recommendations,
+    });
+  } catch (error) {
+    console.error("Recommendation error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to generate recommendations",
+    });
+  }
+}
+
+module.exports = {
+  getRecommendations,
+};
