@@ -18,3 +18,6 @@ async function getRestaurants(req, res) {
     });
   }
 }
+module.exports = {
+  getRestaurants,
+};
