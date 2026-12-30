@@ -6,6 +6,7 @@ const supabase = require("./config/supabase");
 const authRoutes = require("./routes/authRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const restaurantRoutes = require("./routes/restaurantRoutes");
+const menuRoutes = require("./routes/menuRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/restaurants", restaurantRoutes);
+app.use("/api/restaurants", menuRoutes);
 
 // Health check endpoint
 app.get("/", (req, res) => {
