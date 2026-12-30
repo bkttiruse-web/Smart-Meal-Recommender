@@ -2,4 +2,10 @@ const { getAllRestaurants } = require("../services/restaurantService");
 
 // Get all active restaurants
 async function getRestaurants(req, res) {
-  try {
+  try { const restaurants = await getAllRestaurants();
+
+    res.status(200).json({
+      success: true,
+      count: restaurants.length,
+      restaurants,
+    });
