@@ -5,7 +5,7 @@ const MODEL = "gemini-3.5-flash-lite";
 async function generateRecommendationExplanation(
   recommendations,
   profile,
-  targetCalories
+  targetCalories,
 ) {
   if (!Array.isArray(recommendations) || recommendations.length === 0) {
     return "No suitable meals were found within your budget.";
@@ -46,7 +46,19 @@ INSTRUCTIONS:
 - Do not claim that a meal guarantees a fitness result.
 - Use friendly, simple language.
 `;
- const response = await gemini.models.generateContent({
+  const response = await gemini.models.generateContent({
     model: MODEL,
     contents: prompt,
   });
+  const explanation = response.text;
+
+  if (!explanation) {
+    throw new Error("Gemini returned an empty explanation");
+  }
+
+  return explanation.trim();
+}
+
+module.exports = {
+  generateRecommendationExplanation,
+};
