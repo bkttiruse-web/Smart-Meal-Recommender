@@ -20,6 +20,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/restaurants", restaurantRoutes);
 app.use("/api/restaurants", menuRoutes);
+const recommendationRoutes = require("./routes/recommendationRoutes");
 
 // Health check endpoint
 app.get("/", (req, res) => {
