@@ -54,7 +54,11 @@ async function updateProfile(req, res) {
       .select()
       .single();
 
-    if (error) throw error;
+    if (error) throw error;res.status(200).json({
+      success: true,
+      message: "Profile updated successfully",
+      profile: data,
+    });
 module.exports = {
   getProfile,
   createProfile,
