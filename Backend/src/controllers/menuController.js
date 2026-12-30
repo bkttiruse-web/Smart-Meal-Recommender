@@ -1,6 +1,4 @@
-const {
-  getMenuItemsByRestaurant,
-} = require("../services/menuService");
+const { getMenuItemsByRestaurant } = require("../services/menuService");
 
 // Get menu items for a specific restaurant
 async function getMenuItems(req, res) {
@@ -14,3 +12,12 @@ async function getMenuItems(req, res) {
       count: menuItems.length,
       menu_items: menuItems,
     });
+  } catch (error) {
+    console.error("Menu retrieval error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrieve menu items",
+    });
+  }
+}
