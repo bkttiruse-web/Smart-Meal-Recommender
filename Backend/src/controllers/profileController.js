@@ -32,35 +32,6 @@ async function getProfile(req, res) {
   }
 }
 async function createProfile(req, res) {
-  try {
-    const { age, sex, height_cm, weight_kg, fitness_goal, activity_level } =
-      req.body;
-    const { data, error } = await supabase
-      .from("profiles")
-      .insert({
-        id: req.user.id,
-        age,
-        sex,
-        height_cm,
-        weight_kg,
-        fitness_goal,
-        activity_level,
-      })
-      .select()
-      .single();
-    if (error) throw error;
-
-    res.status(201).json({
-      success: true,
-      message: "Profile created successfully",
-      profile: data,
-    });
-  } catch (error) {
-    console.error("Profile creation error:", error.message);
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to create profile",
     });
   }
 }
