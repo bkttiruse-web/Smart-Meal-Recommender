@@ -7,3 +7,9 @@ const {
 } = require("../controllers/profileController");
 
 // Get the authenticated user's profile
+router.get("/", authenticateUser, getProfile);
+
+// Create the authenticated user's profile
+router.post("/", authenticateUser, createProfile);
+
+module.exports = router;
