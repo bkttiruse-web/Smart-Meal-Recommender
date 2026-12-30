@@ -34,6 +34,13 @@ async function getProfile(req, res) {
 async function updateProfile(req, res) {
   try {
     const {
+      age,
+      sex,
+      height_cm,
+      weight_kg,
+      fitness_goal,
+      activity_level,
+    } = req.body;
 module.exports = {
   getProfile,
   createProfile,
