@@ -13,3 +13,7 @@ async function getMenuItemsByRestaurant(restaurantId) {
 
   return data;
 }
+
+module.exports = {
+  getMenuItemsByRestaurant,
+};
