@@ -32,3 +32,7 @@ async function getRestaurantMenu(restaurantId) {
 
   return data;
 }
+module.exports = {
+  getUserProfile,
+  getRestaurantMenu,
+};
