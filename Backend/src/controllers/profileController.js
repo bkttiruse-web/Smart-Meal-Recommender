@@ -41,6 +41,11 @@ async function updateProfile(req, res) {
       fitness_goal,
       activity_level,
     } = req.body;
+     const { data, error } = await supabase
+      .from("profiles")
+      .update({
+        age,
+        sex,
 module.exports = {
   getProfile,
   createProfile,
