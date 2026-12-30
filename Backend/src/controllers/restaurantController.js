@@ -8,4 +8,5 @@ async function getRestaurants(req, res) {
       success: true,
       count: restaurants.length,
       restaurants,
-    });
+    });} catch (error) {
+    console.error("Restaurant retrieval error:", error.message);
