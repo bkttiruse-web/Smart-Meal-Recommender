@@ -12,3 +12,6 @@ async function getAllRestaurants() {
 
   return data;
 }
+module.exports = {
+  getAllRestaurants,
+};
