@@ -45,7 +45,12 @@ async function updateProfile(req, res) {
       .from("profiles")
       .update({
         age,
-        sex,
+        sex,height_cm,
+        weight_kg,
+        fitness_goal,
+        activity_level,
+        updated_at: new Date().toISOString(),
+      })
 module.exports = {
   getProfile,
   createProfile,
