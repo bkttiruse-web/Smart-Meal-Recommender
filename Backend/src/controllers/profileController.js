@@ -59,6 +59,8 @@ async function updateProfile(req, res) {
       message: "Profile updated successfully",
       profile: data,
     });
+    } catch (error) {
+    console.error("Profile update error:", error.message);
 module.exports = {
   getProfile,
   createProfile,
