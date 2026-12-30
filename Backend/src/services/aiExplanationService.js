@@ -23,3 +23,13 @@ async function generateRecommendationExplanation(
     total_price: item.total_price,
     total_calories: item.total_calories,
   }));
+
+  const prompt = `
+You are a meal recommendation assistant.
+
+Explain why these meals may suit the user's nutritional target.
+
+USER PROFILE:
+Fitness goal: ${profile.fitness_goal}
+Daily activity: ${profile.activity_level}
+Target calories for this meal: ${targetCalories} kcal.
