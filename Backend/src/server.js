@@ -17,6 +17,7 @@ app.use(express.json());
 // Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/restaurants", restaurantRoutes);
 
 // Health check endpoint
 app.get("/", (req, res) => {
