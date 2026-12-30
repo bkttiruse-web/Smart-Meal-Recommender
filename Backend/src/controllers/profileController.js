@@ -50,7 +50,11 @@ async function updateProfile(req, res) {
         fitness_goal,
         activity_level,
         updated_at: new Date().toISOString(),
-      })
+      }).eq("id", req.user.id)
+      .select()
+      .single();
+
+    if (error) throw error;
 module.exports = {
   getProfile,
   createProfile,
