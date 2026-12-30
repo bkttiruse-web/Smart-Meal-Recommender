@@ -66,5 +66,5 @@ async function updateProfile(req, res) {
 }
 module.exports = {
   getProfile,
-  createProfile,
+  updateProfile,
 };
