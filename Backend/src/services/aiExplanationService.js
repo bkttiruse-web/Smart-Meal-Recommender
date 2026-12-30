@@ -46,3 +46,7 @@ INSTRUCTIONS:
 - Do not claim that a meal guarantees a fitness result.
 - Use friendly, simple language.
 `;
+ const response = await gemini.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+  });
