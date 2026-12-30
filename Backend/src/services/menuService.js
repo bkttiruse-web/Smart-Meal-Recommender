@@ -9,3 +9,7 @@ async function getMenuItemsByRestaurant(restaurantId) {
     .eq("is_available", true)
     .order("category", { ascending: true })
     .order("name", { ascending: true });
+  if (error) throw error;
+
+  return data;
+}
