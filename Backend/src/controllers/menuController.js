@@ -21,3 +21,6 @@ async function getMenuItems(req, res) {
     });
   }
 }
+module.exports = {
+  getMenuItems,
+};
