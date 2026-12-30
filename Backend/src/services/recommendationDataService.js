@@ -20,3 +20,15 @@ async function getRestaurantMenu(restaurantId) {
     .eq("id", restaurantId)
     .eq("is_active", true)
     .single();
+  if (restaurantError) throw restaurantError;
+
+  const { data, error } = await supabase
+    .from("menu_items")
+    .select("*")
+    .eq("restaurant_id", restaurantId)
+    .eq("is_available", true);
+
+  if (error) throw error;
+
+  return data;
+}
