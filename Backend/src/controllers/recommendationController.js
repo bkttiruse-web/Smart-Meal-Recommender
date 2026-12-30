@@ -16,4 +16,13 @@ async function getRecommendations(req, res) {
         success: false,
         message: "A restaurant ID and valid positive budget are required",
       });
-    }
+    } // Retrieve user profile and restaurant menu
+    const profile = await getUserProfile(req.user.id);
+    const menuItems = await getRestaurantMenu(restaurantId);
+
+    // Generate recommendations
+    const recommendations = getAllRecommendations(
+      menuItems,
+      profile,
+      parsedBudget
+    );
