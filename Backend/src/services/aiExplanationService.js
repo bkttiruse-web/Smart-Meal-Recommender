@@ -33,3 +33,16 @@ USER PROFILE:
 Fitness goal: ${profile.fitness_goal}
 Daily activity: ${profile.activity_level}
 Target calories for this meal: ${targetCalories} kcal.
+RECOMMENDATIONS:
+${JSON.stringify(topRecommendations, null, 2)}
+
+INSTRUCTIONS:
+- Explain each recommendation briefly.
+- Compare its calories with the user's meal target.
+- Mention its price and relevant nutritional information.
+- Use only the supplied information.
+- Never invent ingredients, health benefits, or nutritional values.
+- Nutrition values are estimates, not exact measurements.
+- Do not claim that a meal guarantees a fitness result.
+- Use friendly, simple language.
+`;
