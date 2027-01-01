@@ -35,14 +35,18 @@ async function updateProfile(req, res) {
   try {
     const { age, sex, height_cm, weight_kg, fitness_goal, activity_level } =
       req.body;
-      const isValidProfile =
-  Number.isInteger(age) &&
-   age > 0 &&
-  ["male", "female"].includes(sex) &&
-   Number.isFinite(height_cm) &&
-  height_cm > 0 &&
-  Number.isFinite(weight_kg) &&
-  weight_kg > 0 &&
+    const isValidProfile =
+      Number.isInteger(age) &&
+      age > 0 &&
+      ["male", "female"].includes(sex) &&
+      Number.isFinite(height_cm) &&
+      height_cm > 0 &&
+      Number.isFinite(weight_kg) &&
+      weight_kg > 0 &&
+      ["bulking", "cutting", "maintenance"].includes(fitness_goal) &&
+      ["sedentary", "light", "moderate", "very_active"].includes(
+        activity_level,
+      );
     const { data, error } = await supabase
       .from("profiles")
       .update({
