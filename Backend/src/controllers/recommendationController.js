@@ -45,6 +45,9 @@ async function getRecommendations(req, res) {
     // Retrieve user profile and restaurant menu
     const profile = await getUserProfile(req.user.id);
     const menuItems = await getRestaurantMenu(restaurantId);
+    const isValidProfile =
+  Number.isFinite(profile.age) &&
+  profile.age > 0 &&
 
     // Generate recommendations using the existing engine
     const recommendations = getAllRecommendations(
