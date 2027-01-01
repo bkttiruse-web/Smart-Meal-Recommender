@@ -20,7 +20,10 @@ async function getRecommendations(req, res) {
       typeof restaurantId === "string" &&
       /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
         restaurantId,
-      );
+      );const isValidBudget =
+  budget !== undefined &&
+  budget !== null &&
+  budget !== "" &&
     {
       return res.status(400).json({
         success: false,
