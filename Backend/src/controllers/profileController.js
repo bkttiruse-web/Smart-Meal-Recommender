@@ -37,6 +37,8 @@ async function updateProfile(req, res) {
       req.body;
       const isValidProfile =
   Number.isInteger(age) &&
+   age > 0 &&
+  ["male", "female"].includes(sex) &&
     const { data, error } = await supabase
       .from("profiles")
       .update({
