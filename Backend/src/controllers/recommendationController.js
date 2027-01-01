@@ -28,12 +28,10 @@ async function getRecommendations(req, res) {
       Number.isFinite(parsedBudget) &&
       parsedBudget > 0;
     if (!isValidRestaurantId || !isValidBudget) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "A valid restaurant ID and positive budget are required",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "A valid restaurant ID and positive budget are required",
+      });
     }
     {
       return res.status(400).json({
@@ -46,13 +44,17 @@ async function getRecommendations(req, res) {
     const profile = await getUserProfile(req.user.id);
     const menuItems = await getRestaurantMenu(restaurantId);
     const isValidProfile =
-  Number.isFinite(profile.age) &&
-  profile.age > 0 &&["male", "female"].includes(profile.sex) &&
-  Number.isFinite(profile.height_cm) &&
-   profile.height_cm > 0 &&
-  Number.isFinite(profile.weight_kg) &&
-   profile.weight_kg > 0 &&
-  ["bulking", "cutting", "maintenance"].includes(profile.fitness_goal) &&
+      Number.isFinite(profile.age) &&
+      profile.age > 0 &&
+      ["male", "female"].includes(profile.sex) &&
+      Number.isFinite(profile.height_cm) &&
+      profile.height_cm > 0 &&
+      Number.isFinite(profile.weight_kg) &&
+      profile.weight_kg > 0 &&
+      ["bulking", "cutting", "maintenance"].includes(profile.fitness_goal) &&
+      ["sedentary", "light", "moderate", "very_active"].includes(
+        profile.activity_level,
+      );
 
     // Generate recommendations using the existing engine
     const recommendations = getAllRecommendations(
