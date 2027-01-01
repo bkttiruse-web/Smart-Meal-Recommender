@@ -16,33 +16,33 @@ async function getRecommendations(req, res) {
     const { restaurantId, budget } = req.body;
     const parsedBudget = Number(budget);
 
+    // Validate restaurant ID
     const isValidRestaurantId =
       typeof restaurantId === "string" &&
       /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
         restaurantId,
       );
+
+    // Validate budget
     const isValidBudget =
       budget !== undefined &&
       budget !== null &&
       budget !== "" &&
       Number.isFinite(parsedBudget) &&
       parsedBudget > 0;
+
     if (!isValidRestaurantId || !isValidBudget) {
       return res.status(400).json({
         success: false,
         message: "A valid restaurant ID and positive budget are required",
       });
     }
-    {
-      return res.status(400).json({
-        success: false,
-        message: "A restaurant ID and valid positive budget are required",
-      });
-    }
 
     // Retrieve user profile and restaurant menu
     const profile = await getUserProfile(req.user.id);
     const menuItems = await getRestaurantMenu(restaurantId);
+
+    // Validate nutritional profile
     const isValidProfile =
       Number.isFinite(profile.age) &&
       profile.age > 0 &&
@@ -55,14 +55,13 @@ async function getRecommendations(req, res) {
       ["sedentary", "light", "moderate", "very_active"].includes(
         profile.activity_level,
       );
+
     if (!isValidProfile) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message:
-            "Please complete your profile with valid age, sex, height, weight, fitness goal, and activity level.",
-        });
+      return res.status(400).json({
+        success: false,
+        message:
+          "Please complete your profile with valid age, sex, height, weight, fitness goal, and activity level.",
+      });
     }
 
     // Generate recommendations using the existing engine
