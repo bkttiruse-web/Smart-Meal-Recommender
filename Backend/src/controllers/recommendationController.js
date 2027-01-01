@@ -26,7 +26,8 @@ async function getRecommendations(req, res) {
       budget !== null &&
       budget !== "" &&
       Number.isFinite(parsedBudget) &&
-      parsedBudget > 0;
+      parsedBudget > 0;if (!isValidRestaurantId || !isValidBudget) {
+  return res.status(400).json({
     {
       return res.status(400).json({
         success: false,
