@@ -47,6 +47,12 @@ async function updateProfile(req, res) {
       ["sedentary", "light", "moderate", "very_active"].includes(
         activity_level,
       );
+    if (!isValidProfile) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide valid values for all profile fields.",
+      });
+    }
     const { data, error } = await supabase
       .from("profiles")
       .update({
