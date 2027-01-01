@@ -26,8 +26,15 @@ async function getRecommendations(req, res) {
       budget !== null &&
       budget !== "" &&
       Number.isFinite(parsedBudget) &&
-      parsedBudget > 0;if (!isValidRestaurantId || !isValidBudget) {
-  return res.status(400).json({
+      parsedBudget > 0;
+    if (!isValidRestaurantId || !isValidBudget) {
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "A valid restaurant ID and positive budget are required",
+        });
+    }
     {
       return res.status(400).json({
         success: false,
