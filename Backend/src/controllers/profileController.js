@@ -41,6 +41,8 @@ async function updateProfile(req, res) {
   ["male", "female"].includes(sex) &&
    Number.isFinite(height_cm) &&
   height_cm > 0 &&
+  Number.isFinite(weight_kg) &&
+  weight_kg > 0 &&
     const { data, error } = await supabase
       .from("profiles")
       .update({
