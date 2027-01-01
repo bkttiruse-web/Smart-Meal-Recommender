@@ -55,8 +55,15 @@ async function getRecommendations(req, res) {
       ["sedentary", "light", "moderate", "very_active"].includes(
         profile.activity_level,
       );
-      if (!isValidProfile) {
-  return res.status(400).json({
+    if (!isValidProfile) {
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message:
+            "Please complete your profile with valid age, sex, height, weight, fitness goal, and activity level.",
+        });
+    }
 
     // Generate recommendations using the existing engine
     const recommendations = getAllRecommendations(
