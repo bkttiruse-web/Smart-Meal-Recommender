@@ -49,6 +49,10 @@ async function getRecommendations(req, res) {
   Number.isFinite(profile.age) &&
   profile.age > 0 &&["male", "female"].includes(profile.sex) &&
   Number.isFinite(profile.height_cm) &&
+   profile.height_cm > 0 &&
+  Number.isFinite(profile.weight_kg) &&
+   profile.weight_kg > 0 &&
+  ["bulking", "cutting", "maintenance"].includes(profile.fitness_goal) &&
 
     // Generate recommendations using the existing engine
     const recommendations = getAllRecommendations(
