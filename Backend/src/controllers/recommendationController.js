@@ -55,6 +55,8 @@ async function getRecommendations(req, res) {
       ["sedentary", "light", "moderate", "very_active"].includes(
         profile.activity_level,
       );
+      if (!isValidProfile) {
+  return res.status(400).json({
 
     // Generate recommendations using the existing engine
     const recommendations = getAllRecommendations(
