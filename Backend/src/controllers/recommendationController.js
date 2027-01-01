@@ -14,7 +14,13 @@ const {
 async function getRecommendations(req, res) {
   try {
     const { restaurantId, budget } = req.body;
+    const parsedBudget = Number(budget);
 
+    const isValidRestaurantId =
+      typeof restaurantId === "string" &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+        restaurantId,
+      );
     {
       return res.status(400).json({
         success: false,
